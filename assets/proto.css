@@ -1,0 +1,83 @@
+/* Prototype-only additions on top of the site's compiled stylesheet (site.css).
+   Everything visual comes from site.css; this file only adds motion the original
+   drives from JS (framer-motion) and a few stacking fixes for the static rebuild. */
+
+/* header logo slides right when the live video docks top-left */
+[data-proto="logo"] { transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+[data-proto="pb-slot"] { transition: margin-left .35s cubic-bezier(.4, 0, .2, 1); }
+
+/* live video */
+section[aria-label="Live stream player"] video { background: #000; }
+[data-proto="video-loading"] svg g { animation: proto-spin 1.2s linear infinite; }
+@keyframes proto-spin { to { transform: rotate(360deg); } }
+
+/* playing indicator bars (card "Pause" button, list rows, lineup) */
+.proto-eq rect { transform-origin: 50% 50%; transform-box: fill-box; animation: proto-eq 0.9s ease-in-out infinite alternate; }
+.proto-eq rect:nth-child(2) { animation-delay: -.3s; animation-duration: .7s; }
+.proto-eq rect:nth-child(3) { animation-delay: -.6s; animation-duration: 1.1s; }
+.proto-eq rect:nth-child(4) { animation-delay: -.1s; animation-duration: .8s; }
+.proto-eq.is-paused rect { animation-play-state: paused; }
+@keyframes proto-eq { 0% { transform: scaleY(.2); } 100% { transform: scaleY(1); } }
+
+/* save (heart) toggle pop */
+.proto-pop { animation: proto-pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes proto-pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+/* index: keep the filter bar above the filter panel */
+#idx-filter-btn { cursor: pointer; }
+[data-proto="idx-bar"] { z-index: 20; }
+#idx-portal { z-index: 15; }
+
+/* seek bar layers */
+[data-proto="seek"] { cursor: pointer; }
+
+/* toast for links that are outside the prototype */
+#proto-toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 200; transition: opacity .2s, transform .2s; }
+#proto-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 80rem) { #proto-toast { bottom: 60px; } }
+
+/* ───────────── Channel toggle (NYC / Orbit) ─────────────
+   Built from the site's own vocabulary: 1px rules, mono uppercase 12/14 labels,
+   selected = filled (same as the filter chips' selected state). */
+.proto-ch { display: inline-flex; align-items: stretch; border: 1px solid currentColor; user-select: none; }
+.proto-ch button { display: flex; align-items: center; min-height: 32px; padding: 2px 12px 0; cursor: pointer; transition: background-color .15s, color .15s; }
+.proto-ch button + button { border-left: 1px solid currentColor; }
+.proto-ch--light { color: #202020; }
+.proto-ch--light button[aria-checked="true"] { background: #202020; color: #fff; }
+.proto-ch--light button[aria-checked="false"]:hover { background: #e4e4e4; }
+.proto-ch--dark { color: #fff; }
+.proto-ch--dark button[aria-checked="true"] { background: #fff; color: #202020; }
+.proto-ch--dark button[aria-checked="false"]:hover { background: rgba(255, 255, 255, .14); }
+.proto-ch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ───────────── Orbit artwork ───────────── */
+.proto-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.proto-frame { position: absolute; inset: 0; overflow: hidden; }
+
+/* Orbit hero: replaces the live camera — blurred field + the show's artwork, square, full height */
+[data-proto="orbit-hero"] { position: absolute; inset: 0; overflow: hidden; background: #000; opacity: 0; pointer-events: none; transition: opacity .5s; }
+[data-proto="orbit-hero"].is-on { opacity: 1; }
+[data-proto="orbit-hero"] .orbit-bg { position: absolute; inset: -40px; overflow: hidden; filter: blur(40px) brightness(.55) saturate(1.2); }
+[data-proto="orbit-hero"] .orbit-bg.is-light { filter: blur(40px) brightness(.35); }
+[data-proto="orbit-hero"] .orbit-sq { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 1; transform: translateX(-50%); overflow: hidden; }
+[data-proto="orbit-hero"] .orbit-sq .proto-art { animation: orbit-drift 40s ease-in-out infinite alternate; }
+@keyframes orbit-drift { from { translate: 0 0; } to { translate: -1.5% -1.5%; } }
+[data-proto="orbit-hero"] .orbit-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 12px 12px 14px; color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+[data-proto="orbit-hero"] .orbit-cap .t-body-small-tucked { display: block; }
+section.is-docked [data-proto="orbit-hero"] .orbit-cap,
+section.is-docked [data-proto="orbit-hero"] .orbit-bg { display: none; }
+section.is-docked [data-proto="orbit-hero"] .orbit-sq { left: 0; right: 0; transform: none; aspect-ratio: auto; }
+section.is-orbit video { visibility: hidden; }
+
+/* page-header corner slot for the channel toggle (Index, Calendar) */
+.proto-corner { position: absolute; top: 16px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+@media (min-width: 80rem) { .proto-corner { right: 12px; } }
+
+/* NYC / Orbit toggle in the top navigation (sits beside the wordmark, moves with it when the video docks) */
+.proto-brand { display: flex; align-items: center; gap: 12px; }
+.proto-ch--nav { color: #fff; pointer-events: auto; }
+.proto-ch--nav button { min-height: 18px; padding: 2px 6px 0; }
+.proto-ch--nav button[aria-checked="true"] { background: #fff; color: #000; }
+.proto-ch--nav button[aria-checked="false"]:hover { background: rgba(255, 255, 255, .18); }
