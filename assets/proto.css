@@ -81,3 +81,98 @@ section.is-orbit video { visibility: hidden; }
 .proto-ch--nav button { min-height: 18px; padding: 2px 6px 0; }
 .proto-ch--nav button[aria-checked="true"] { background: #fff; color: #000; }
 .proto-ch--nav button[aria-checked="false"]:hover { background: rgba(255, 255, 255, .18); }
+
+/* ------------------------------------------------ entry screen: NYC | Orbit (Figma "Channel 2 (Orbit)") */
+html.pe-open, html.pe-open body { overflow: hidden; }
+#proto-entry { position: fixed; inset: 0; z-index: 200; background: #e4e4e4; transition: opacity .5s ease; }
+#proto-entry.is-leaving { opacity: 0; pointer-events: none; }
+#proto-entry .pe-bar { position: absolute; z-index: 3; inset: 0 0 auto 0; height: 38px; display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 6px 6px 12px; background: #000; color: #fff; text-transform: uppercase; }
+#proto-entry .pe-login { display: flex; align-items: center; gap: 2px; }
+#proto-entry .pe-ico { display: inline-flex; width: 24px; height: 24px; }
+#proto-entry .pe-ico svg { width: 24px; height: 24px; }
+#proto-entry .pe-ico--back { transform: rotate(180deg); }
+#proto-entry .pe-panels { position: absolute; inset: 0; display: flex; }
+#proto-entry .pe-panel { position: relative; flex: 0 0 50%; overflow: hidden; color: #fff; cursor: pointer; outline: none;
+  transition: flex-basis .7s cubic-bezier(.2, .7, .2, 1); }
+/* hover widths from the design: NYC 926/1440, Orbit 904/1440 */
+#proto-entry .pe-panels[data-hover="nyc"] .pe-nyc { flex-basis: 64.31%; }
+#proto-entry .pe-panels[data-hover="nyc"] .pe-orbit { flex-basis: 35.69%; }
+#proto-entry .pe-panels[data-hover="orbit"] .pe-orbit { flex-basis: 62.78%; }
+#proto-entry .pe-panels[data-hover="orbit"] .pe-nyc { flex-basis: 37.22%; }
+/* media keeps its size and slides under the panel edge instead of rescaling */
+#proto-entry .pe-media { position: absolute; top: 0; bottom: 0; left: 50%; width: max(64.31vw, 100%); transform: translateX(-50%); background: #000; }
+#proto-entry .pe-media video, #proto-entry .pe-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#proto-entry .pe-orbit .pe-media img { object-position: 74% 50%; }
+#proto-entry .pe-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .4); opacity: 0; transition: opacity .5s; }
+#proto-entry .pe-label { position: absolute; bottom: -10px; font-family: var(--font-display); font-weight: 700; font-size: 160px; line-height: 160px;
+  letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; transition: opacity .4s; }
+#proto-entry .pe-nyc .pe-label { left: 19px; }
+#proto-entry .pe-orbit .pe-label { right: 19px; }
+/* hovered: its title stays white; the other side dims */
+#proto-entry .pe-panels[data-hover="nyc"] .pe-orbit .pe-label,
+#proto-entry .pe-panels[data-hover="orbit"] .pe-nyc .pe-label { opacity: .4; }
+#proto-entry .pe-panels[data-hover="nyc"] .pe-orbit .pe-dim,
+#proto-entry .pe-panels[data-hover="orbit"] .pe-nyc .pe-dim { opacity: 1; }
+@media (max-width: 767px) {   /* phones: stacked, labels at the site's mobile heading size */
+  #proto-entry .pe-panels { flex-direction: column; padding-top: 38px; }
+  #proto-entry .pe-media { left: 0; width: 100%; transform: none; }
+  #proto-entry .pe-label { font-size: 88px; line-height: 88px; bottom: -6px; }
+  #proto-entry .pe-panel .pe-label { opacity: 1 !important; }
+}
+
+/* ------------------------------------------------ Orbit theme: reversed palette inside <main class="theme-orbit"> (rules in orbit-theme.css)
+   Accents keep their own contrast: purple always carries white text, yellow always dark text. */
+.theme-orbit .bg-purple, .theme-orbit .bg-purple .text-white,
+.theme-orbit .hover\:bg-purple:hover, .theme-orbit .hover\:bg-dark-purple:hover,
+.theme-orbit .has-\[a\:hover\]\:bg-purple:has(a:hover), .theme-orbit .has-\[a\:hover\]\:bg-purple:has(a:hover) * { color: #fff; }
+.theme-orbit .bg-yellow, .theme-orbit .bg-yellow * { color: #202020; }
+/* video surfaces stay black (they're screens, not UI) */
+.theme-orbit .aspect-video.bg-black { background-color: #000; }
+
+/* ------------------------------------------------ Orbit page (orbit-page.js) */
+.ob-intro-copy { max-width: 560px; }
+.ob-now:hover .t-body-small-tucked { text-decoration: underline; }
+/* today: horizontal strip of artwork cards, snapping, starts on the live show */
+.ob-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 300px); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding-left: 8px; padding-top: 24px; padding-bottom: 24px; scrollbar-width: thin; }
+@media (min-width: 80rem) { .ob-strip { grid-auto-columns: 320px; scroll-padding-left: 12px; } }
+.ob-slot { scroll-snap-align: start; display: flex; flex-direction: column; border: 1px solid; border-color: inherit; }
+.ob-slot.is-live { box-shadow: inset 0 0 0 2px #5b51d5; border-color: #5b51d5; }
+.ob-slot.is-past .ob-slot-art { opacity: .75; }
+.ob-slot-art { position: relative; aspect-ratio: 1; overflow: hidden; }
+.ob-slot-rest { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.ob-slot-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 8px 12px; min-height: 92px; }
+.ob-slot-foot { margin-top: auto; padding: 0 8px 8px; }
+/* residents: portrait grid */
+.ob-res-art { position: relative; aspect-ratio: 1; overflow: hidden; }
+.ob-res-art .proto-art { transition: transform .6s cubic-bezier(.2, .7, .2, 1), translate .6s; }
+.ob-res:hover .ob-res-art .proto-art { translate: 0 -2%; }
+.ob-res:hover span:first-child { text-decoration: underline; }
+.ob-res-grid { row-gap: 32px; }
+.ob-filter-ico { display: inline-flex; transition: transform .2s; }
+[data-filter-btn].is-open .ob-filter-ico { transform: rotate(45deg); }
+main.theme-orbit { background-color: #000; color: #e4e4e4; }
+
+/* Orbit sessions filter: bar items fade in, the dropdown slides out from under the bar */
+.ob-bar .ob-bar-tabs, .ob-bar .ob-bar-ctas { opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+.ob-bar.is-open .ob-bar-tabs, .ob-bar.is-open .ob-bar-ctas { opacity: 1; visibility: visible; transform: none;
+  transition: opacity .35s ease .1s, transform .35s ease .1s, visibility 0s; }
+.ob-filters { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1); }
+.ob-filters.is-open { grid-template-rows: 1fr; }
+.ob-filters-clip { overflow: hidden; min-height: 0; }
+.ob-filters-clip > [role="dialog"] { transform: translateY(-40px); opacity: 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s ease; }
+.ob-filters.is-open .ob-filters-clip > [role="dialog"] { transform: none; opacity: 1; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .35s ease .08s; }
+@media (prefers-reduced-motion: reduce) { .ob-filters, .ob-filters-clip > [role="dialog"], .ob-bar .ob-bar-tabs, .ob-bar .ob-bar-ctas { transition: none; } }
+.ob-filters input[data-search] { outline: none; }
+.ob-filters input[data-search]:focus { border-color: currentColor; }   /* typing: border brightens instead of the browser's focus ring */
+/* filter tabs in the bar: the selected tab gets a 1px underline (drawn as a line, since the
+   "tucked" type trims the text box and hides text-decoration); hover previews it on every tab */
+.ob-bar-tabs [role="tab"] { position: relative; padding: 6px 0; }
+.ob-bar-tabs [role="tab"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.ob-bar-tabs [role="tab"][aria-selected="true"]::after, .ob-bar-tabs [role="tab"]:hover::after { transform: scaleX(1); }
+/* Orbit intro: the 220px "ORBIT" heading has deep leading below the letters; pull the copy up so the
+   visible gap is ~40px (half of what the line box leaves) */
+@media (min-width: 80rem) { .ob-intro .ob-intro-copy { margin-top: -40px; } }

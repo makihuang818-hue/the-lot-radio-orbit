@@ -142,7 +142,7 @@
   }
 
   /* channel preference shared across pages (prototype convenience) */
-  function getChannel() { const u = new URLSearchParams(location.search).get('channel'); if (u === 'nyc' || u === 'orbit') return u; try { return sessionStorage.getItem('lot-channel') || 'nyc'; } catch (e) { return 'nyc'; } }
+  function getChannel() { return document.documentElement.dataset.channel === 'orbit' ? 'orbit' : 'nyc'; }
   function saveChannel(c) { try { sessionStorage.setItem('lot-channel', c); } catch (e) {} }
 
   window.ORBIT = { ART, SHOWS, TODAY, NOW, NOW_HOUR, WEEK, ARCHIVE, ARTISTS, RESIDENTS, artImg, toggle, setToggle, lineupRow, todayRows, getChannel, saveChannel, esc };

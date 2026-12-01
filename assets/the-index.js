@@ -34,13 +34,11 @@
     state.sort = o[0] === 'title' ? 'title' : 'date'; state.dir = o[1] === 'asc' ? 'asc' : 'desc';
     state.staff = q.get('staffChoice') === 'true';
     state.view = q.get('view') === 'grid' ? 'grid' : 'list';
-    const c = q.get('channel');
-    state.channel = c === 'orbit' || c === 'nyc' ? c : (window.Proto ? window.Proto.channel : 'nyc');
+    state.channel = 'nyc';                      // Orbit sessions live on orbit.html
     FACETS.forEach(f => state.filters[f] = q.getAll(`filters[${f}][]`));
   })();
   function writeURL() {
     const q = new URLSearchParams();
-    q.set('channel', state.channel);
     q.set('order', `${state.sort}:${state.dir}`);
     FACETS.forEach(f => state.filters[f].forEach(v => q.append(`filters[${f}][]`, v)));
     q.set('staffChoice', String(state.staff));
