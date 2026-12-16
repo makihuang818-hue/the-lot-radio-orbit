@@ -119,9 +119,10 @@
   }
 
   // NYC / Orbit segmented toggle (theme: 'light' on white/grey, 'dark' on dark-gray/black)
-  function toggle(value, theme, id) {
+  function toggle(value, theme, id, labels) {
+    const L = Object.assign({ nyc: 'NYC', orbit: 'Orbit' }, labels);
     const b = (v, label) => `<button type="button" role="radio" data-ch="${v}" aria-checked="${value === v}"><span class="t-body-small-tucked">${label}</span></button>`;
-    return `<div role="radiogroup" aria-label="Channel" class="proto-ch proto-ch--${theme}"${id ? ` id="${id}"` : ''}>${b('nyc', 'NYC')}${b('orbit', 'Orbit')}</div>`;
+    return `<div role="radiogroup" aria-label="Channel" class="proto-ch proto-ch--${theme}"${id ? ` id="${id}"` : ''}>${b('nyc', L.nyc)}${b('orbit', L.orbit)}</div>`;
   }
   function setToggle(el, value) { el.querySelectorAll('[data-ch]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ch === value))); }
 

@@ -60,7 +60,7 @@
       </div>
     </header>
     <ol class="ob-strip px-2 xl:px-3">${O.TODAY.map(slot).join('')}</ol>
-    <p class="px-2 xl:px-3 mt-4 pb-[160px] t-body-small"><a class="underline" href="/orbit/calendar">Full schedule</a></p>
+    <p class="px-2 xl:px-3 mt-4 pb-[160px] t-body-small"><a class="underline" href="calendar.html?channel=orbit">Full schedule</a></p>
   </section>`;
 
   /* ------------------------------------------------------------ 3. sessions */

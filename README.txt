@@ -2,10 +2,10 @@ THE LOT RADIO — PROTOTYPE (NYC + ORBIT)
 
 Open index.html in Chrome, Safari or Firefox. No install or internet connection needed.
 
-Start: index.html opens on the NYC | Orbit entry screen. Click a side to enter that channel.
-Pages: Live / NYC (index.html), Orbit (orbit.html), Index / NYC sessions (the-index.html).
-Click "The Lot Radio" in the top bar to return to the entry screen. In the player bar,
-"The Lot Live" and "Orbit" switch between the two channels.
+Pages: Live / NYC (index.html), Orbit (orbit.html), Index / NYC sessions (the-index.html),
+Calendar (calendar.html, with a The Lot / Orbit switch under the title).
+"Orbit" in the top navigation opens the Orbit page. In the player bar,
+"The Lot" and "Orbit" switch between the two channels.
 
 Notes
 - The live video is a 18-second recording of The Lot's stream, looped. Press the speaker icon to unmute.

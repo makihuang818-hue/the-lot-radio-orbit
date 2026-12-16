@@ -179,3 +179,11 @@ main.theme-orbit { background-color: #000; color: #e4e4e4; }
 /* Orbit intro: the 220px "ORBIT" heading has deep leading below the letters; pull the copy up so the
    visible gap is ~40px (half of what the line box leaves) */
 @media (min-width: 80rem) { .ob-intro .ob-intro-copy { margin-top: -40px; } }
+
+/* ------------------------------------------------ Calendar: The Lot / Orbit switch (calendar.js) */
+.cal-cols .cal-col-h { display: none; }
+.cal-cols[data-view="nyc"] [data-col="orbit"], .cal-cols[data-view="orbit"] [data-col="nyc"] { display: none; }
+@media (max-width: 767px) {   /* phones: two tabs across the full width */
+  .cal-switch { display: flex; width: 100%; }
+  .cal-switch button { flex: 1; justify-content: center; }
+}

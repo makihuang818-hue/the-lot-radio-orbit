@@ -16,7 +16,7 @@
   };
 
   /* ---------------------------------------------------------------- links */
-  const ROUTES = { '/': 'index.html', '/the-index': 'the-index.html', '/orbit': 'orbit.html' };   // Artists + Calendar: not in the prototype
+  const ROUTES = { '/': 'index.html', '/the-index': 'the-index.html', '/orbit': 'orbit.html', '/calendar': 'calendar.html' };   // Artists: not in the prototype
   let toastTimer;
   function toast(msg) {
     let t = $('#proto-toast');
@@ -29,13 +29,7 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     const h = a.getAttribute('href');
-    // "The Lot Radio" wordmark in the nav: back to the NYC | Orbit entry screen (landing without ?channel=)
-    if (a.closest('header') && a.closest('.proto-brand, [data-proto="logo"]')) { e.preventDefault(); location.href = 'index.html'; return; }
-    if (/^(index|the-index|orbit)\.html/.test(h)) {
-      // links to Live skip the NYC | Orbit entry screen (only the wordmark goes back to it)
-      if (/^index\.html$/.test(h)) { e.preventDefault(); location.href = 'index.html?channel=nyc'; }
-      return;
-    }
+    if (/^(index|the-index|orbit|calendar)\.html/.test(h)) return;   // pages in the prototype
     if (h.startsWith('#') && h.length > 1) return;
     if (/^https?:/.test(h) && !h.includes('thelotradio.com')) return; // external socials etc.
     e.preventDefault();
@@ -225,10 +219,13 @@
   /* ------------------------------------------------ channels: NYC (live camera) / Orbit (artwork) */
   const O = window.ORBIT;
   // each page belongs to one channel: <html data-channel="orbit"> on orbit.html, NYC everywhere else
-  const PAGE_CH = document.documentElement.dataset.channel === 'orbit' ? 'orbit' : 'nyc';
+  // <html data-channel="inherit"> (Calendar): keep whatever was playing on the previous page
+  const INHERIT = document.documentElement.dataset.channel === 'inherit';
+  const lastPlayed = () => { try { return sessionStorage.getItem('lot-channel') === 'orbit' ? 'orbit' : 'nyc'; } catch (e) { return 'nyc'; } };
+  const PAGE_CH = INHERIT ? lastPlayed() : document.documentElement.dataset.channel === 'orbit' ? 'orbit' : 'nyc';
   state.channel = PAGE_CH;
   const liveTitle = () => state.channel === 'orbit' && O ? O.NOW.title : liveName;
-  // second live stream in the player bar, next to "The Lot Live"
+  // second live stream in the player bar, next to "The Lot"
   let orbitLi = null;
   if (liveList && O) {
     orbitLi = liveLi.cloneNode(true);
@@ -279,7 +276,7 @@
   liveList && liveList.addEventListener('click', e => {
     const li = e.target.closest('li[data-ch]');
     if (!li) return;
-    if (li.dataset.ch !== PAGE_CH) { location.href = li.dataset.ch === 'orbit' ? 'orbit.html' : 'index.html?channel=nyc'; return; }
+    if (!INHERIT && li.dataset.ch !== PAGE_CH) { location.href = li.dataset.ch === 'orbit' ? 'orbit.html' : 'index.html'; return; }
     setChannel(li.dataset.ch);
   });
   if (O) setChannel(state.channel);
@@ -440,7 +437,7 @@
     }) : [];
     showPicks = ch => { nycArts.forEach(a => a.hidden = ch === 'orbit'); orbitArts.forEach(a => a.hidden = ch !== 'orbit'); };
   }
-  // wordmark: tagged so a click can take you back to the NYC | Orbit entry screen
+  // wordmark container (kept as a styling hook)
   const wordmark = $('header a[href="index.html"] .t-body-small-tucked');
   let navToggle = null;
   if (wordmark && O) {
@@ -448,7 +445,7 @@
     holder.classList.add('proto-brand');
   }
   const applyChannel = ch => {
-    const mainEl = document.querySelector('main'); mainEl && mainEl.classList.toggle('theme-orbit', ch === 'orbit');   // Orbit content: reversed palette
+    const mainEl = document.querySelector('main'); mainEl && mainEl.classList.toggle('theme-orbit', ch === 'orbit' && document.documentElement.dataset.channel === 'orbit');   // reversed palette on the Orbit page only
     if (navToggle) O.setToggle(navToggle, ch);
     showLineup(ch); showPicks(ch); showResidents(ch);
     syncPlayButtons();
