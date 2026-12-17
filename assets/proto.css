@@ -187,3 +187,28 @@ main.theme-orbit { background-color: #000; color: #e4e4e4; }
   .cal-switch { display: flex; width: 100%; }
   .cal-switch button { flex: 1; justify-content: center; }
 }
+
+/* ------------------------------------------------ Index: Orbit sessions mixed in (the-index.js) */
+.idx-orbit-tag { display: inline-block; margin-left: 10px; padding: 7px 8px 5px; vertical-align: 1px; line-height: 1; }
+#idx-orbit { margin-left: 20px; }
+#idx-orbit[aria-pressed="true"] svg { fill: #fff; }
+.idx-cover { position: absolute; inset: 0; overflow: hidden; background: #000; color: #fff; }
+.idx-cover-name { position: absolute; left: 10px; bottom: 8px; right: 40%; z-index: 2; }
+.idx-cover-city { position: absolute; right: 10px; bottom: 10px; z-index: 2; opacity: .85; }
+.idx-cover-tag { position: absolute; left: 10px; top: 10px; z-index: 2; }
+.idx-cover-tag .idx-orbit-tag { margin-left: 0; }
+.idx-cover--full::after, .idx-cover--mono::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); z-index: 1; }
+.idx-cover--mono .proto-art { filter: grayscale(1) contrast(1.25); }
+.idx-cover--duo { background: #5b51d5; }
+.idx-cover--duo .proto-art { filter: grayscale(1) contrast(1.3); mix-blend-mode: screen; opacity: .9; }
+.idx-cover-tint { position: absolute; inset: 0; background: #5b51d5; mix-blend-mode: multiply; z-index: 1; }
+.idx-cover--frame { background: #111; }
+.idx-cover-sq { position: absolute; top: 12%; height: 76%; left: 50%; aspect-ratio: 1 / 1; transform: translateX(-50%); overflow: hidden; }
+.idx-cover--frame .idx-cover-name { right: auto; max-width: 22%; font-size: 18px; line-height: .9; }
+.idx-cover--type .proto-art { filter: grayscale(1) brightness(.55); }
+.idx-cover-big { position: absolute; left: 10px; right: 10px; top: 38px; z-index: 2; line-height: .85; }
+.idx-cover--logo { background: #fff; }
+.idx-cover--full img[src*="deep-field"], .idx-cover--frame img[src*="deep-field"] { filter: brightness(1.7) saturate(1.2); }
+.idx-cover--mono img[src*="deep-field"] { filter: grayscale(1) brightness(1.8) contrast(1.3); }
+.idx-cover--duo img[src*="deep-field"] { filter: grayscale(1) brightness(1.8) contrast(1.3); }
+.idx-row-tag .idx-orbit-tag { margin-left: 0; }
